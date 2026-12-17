@@ -15,6 +15,9 @@ function print_Url_Method(req,res,next){
 app.use(print_Url_Method)
 app.use(express.json())
 // app.use(express.static(path.join(__dirname, "public")));
+app.get("/", (req, res) => {
+    res.redirect("/index.html");
+});
 
 
 app.get('/notes',(req,res)=>{
