@@ -1,6 +1,6 @@
 const express = require('express')
 const app = express()
-// const path = require("path")
+const path = require("path")
 
 
 const notes = []
@@ -14,7 +14,7 @@ function print_Url_Method(req,res,next){
 }
 app.use(print_Url_Method)
 app.use(express.json())
-// app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
     res.redirect("/index.html");
 });
@@ -39,8 +39,8 @@ app.get('/notes/:id',(req,res)=>{
 
 app.post('/notes',(req,res)=>{
     const {title,content=""} = req.body
-    if(!title || !title.trim()){
-       return res.status(400).json({
+    if(typeof title !== "string" || !title.trim()){
+       return res.status(404).json({
             message:"Title is empty"
         })
     }
@@ -61,7 +61,7 @@ app.delete('/notes/:id',(req,res)=>{
     const id  = Number(req.params.id)
     const noteIndex = notes.findIndex((n)=>n.id===id)
     if(noteIndex==-1){
-        return res.status(400).json({
+        return res.status(404).json({
             message:"Note No found"
         })
     }
