@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #101827, #1e293b);
+    color: #f8fafc;
+    max-width: 750px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 55px 25px;
+}
+
+h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #00ff00;
+    letter-spacing: 1px;
+}
+
+h3 {
+    font-size: 16px;
+    color: #cbd5e1;
+    margin: 28px 0 12px;
+}
+
+button {
+    background: #3cff00;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 9px;
+    padding: 12px 22px;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background:#86efac;
+    transform: translateY(-2px);
+}
+
+input {
+    background: #1e293b;
+    color: white;
+    border: 1px solid#86efac;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 5px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #45db17;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+pre {
+    background: #0b1220;
+    color: #86efac;
+    border: 1px solid #86efac;;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 120px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.7;
+    box-shadow: 0 8px 25px rgba(71, 161, 11, 0.2);
+}

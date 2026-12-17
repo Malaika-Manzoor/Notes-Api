@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes App</title>
+    <link rel="stylesheet" href="index.css">
+    
+
+  
+
+</head>
+<body>
+
+    <h1>Notes API </h1>
+
+    <h3>GET All Notes</h3>
+    <button onclick="getAll()">Get All Notes</button>
+
+    <h3>GET Note By ID</h3>
+    <input type="number" id="getId" placeholder="Enter Note ID">
+    <button onclick="getOne()">Get Note</button>
+
+    <h3>Add Note</h3>
+    <input type="text" id="title" placeholder="Enter Title">
+    <input type="text" id="content" placeholder="Enter Content">
+    <button onclick="AddNote()">Add Note</button>
+
+    <h3>DELETE Note By ID</h3>
+    <input type="number" id="deleteId" placeholder="Enter Note ID">
+    <button onclick="deleteNote()">Delete Note</button>
+
+    <h3>API Response</h3>
+    <pre id="result">Response ..............</pre>
+
+
+        <script>
+            
+            const result = document.querySelector("#result")
+
+            async function getAll() {
+                const res = await fetch('/notes')
+                const data = await res.json()
+                result.textContent = JSON.stringify(data,null,2)
+
+            }
+
+            
+            async function getOne() {
+                const id = document.querySelector("#getId").value
+                const res = await fetch(`/notes/${id}`)
+                const data = await res.json()
+                result.textContent = JSON.stringify(data,null,2)
+                
+            }
+            async function AddNote() {
+                const title = document.querySelector("#title").value
+                const content = document.querySelector("#content").value 
+                const res = await fetch("/notes",{
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+                    body:JSON.stringify({title,content})
+
+                })
+
+                const data = await res.json()
+                result.textContent = JSON.stringify(data,null,2)
+                
+            }
+
+            async function deleteNote() {
+                  const id = document.querySelector("#deleteId").value
+                const res = await fetch(`/notes/${id}`,{
+                    method:"DELETE"
+                })
+                const data = await res.json()
+                result.textContent = JSON.stringify(data,null,2)
+            }
+
+
+        </script>
+</body>
+</html>
